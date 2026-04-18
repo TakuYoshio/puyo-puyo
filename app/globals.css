@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050510;
+  --foreground: #ededed;
 }
 
 @theme inline {
@@ -12,15 +12,68 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+/* ── ぷよ消去: ネオン発光 → 消滅 ─────────────────────── */
+@keyframes neon-clear {
+  0%   { transform: scale(1);    opacity: 1;
+         filter: drop-shadow(0 0 4px currentColor); }
+  40%  { transform: scale(1.45); opacity: 1;
+         filter: drop-shadow(0 0 12px currentColor) drop-shadow(0 0 28px currentColor); }
+  100% { transform: scale(0);    opacity: 0;
+         filter: drop-shadow(0 0 20px currentColor); }
+}
+
+/* ── 重力落下 ────────────────────────────────────────── */
+@keyframes puyo-fall {
+  from { transform: translateY(-44px); opacity: 0.7; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* ── 連鎖数ポップアップ: グロー付き ─────────────────── */
+@keyframes chain-glow {
+  0%   { transform: scale(0.4) translateY(10px); opacity: 0;
+         text-shadow: 0 0 8px #f472b6; }
+  55%  { transform: scale(1.35) translateY(-4px); opacity: 1;
+         text-shadow: 0 0 24px #f472b6, 0 0 48px #f472b6; }
+  100% { transform: scale(1) translateY(0); opacity: 1;
+         text-shadow: 0 0 10px #f472b6, 0 0 20px #f472b6; }
+}
+
+/* ── タイマー残り10秒以下: 赤点滅 ───────────────────── */
+@keyframes timer-danger {
+  0%, 100% { opacity: 1;   text-shadow: 0 0 12px #ef4444, 0 0 28px #ef4444; }
+  50%       { opacity: 0.4; text-shadow: none; }
+}
+
+/* ── フロートイン（オーバーレイ登場） ───────────────── */
+@keyframes float-in {
+  from { transform: translateY(18px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ── Tailwind v4 カスタムユーティリティ ─────────────── */
+@utility animate-neon-clear {
+  animation: neon-clear 400ms cubic-bezier(0.4, 0, 0.6, 1) forwards;
+}
+
+@utility animate-puyo-fall {
+  animation: puyo-fall 80ms ease-out forwards;
+}
+
+@utility animate-chain-glow {
+  animation: chain-glow 500ms cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@utility animate-timer-danger {
+  animation: timer-danger 600ms ease-in-out infinite;
+}
+
+@utility animate-float-in {
+  animation: float-in 300ms ease-out forwards;
 }
